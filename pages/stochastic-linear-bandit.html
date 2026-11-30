@@ -40,6 +40,12 @@ permalink: /pages/stochastic-linear-bandit/
 .sl-mx-grid .c.e { background: none; color: var(--text-muted); }
 .sl-mx-dim { font-size: 1.05rem; color: var(--text-secondary); }
 
+.sl-sys { display: flex; align-items: center; justify-content: center; gap: 0.6rem; font-family: var(--cm); font-size: 1.15rem; color: var(--text); margin: 0.4rem 0 1.1rem; overflow-x: auto; }
+.sl-sys i { font-family: var(--cm-math); font-style: normal; }
+.sl-sys .bb { font-family: "CM BB", var(--cm); }
+.sl-sys sub, .sl-sys sup { font-size: 0.72em; line-height: 0; }
+.sl-col { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; padding: 0.2rem 0.7rem; border-left: 1.5px solid var(--text); border-right: 1.5px solid var(--text); border-radius: 6px; white-space: nowrap; }
+
 /* interaction figure */
 .sl-fig { margin: 1rem 0 1.2rem; overflow-x: auto; }
 #slFig { display: block; width: 100%; min-width: 620px; height: auto; }
@@ -82,6 +88,7 @@ permalink: /pages/stochastic-linear-bandit/
   .sl-rm > div { grid-template-columns: 1fr; }
   .sl-mx-grid { grid-template-columns: repeat(4, 2.5rem); }
   .sl-d { font-size: 1.05rem; }
+  .sl-sys { font-size: 0.95rem; justify-content: flex-start; }
 }
 </style>
 
@@ -197,6 +204,18 @@ permalink: /pages/stochastic-linear-bandit/
     <div><dt>Generalized linear</dt><dd><i>f</i><sub>⋆</sub>(<i>x</i>) = <i>μ</i>(⟨<i>x</i>, <i>θ</i><sub>⋆</sub>⟩)</dd></div>
     <div><dt>Function approximation</dt><dd><i>f</i><sub>⋆</sub> ∈ <span class="cal">F</span></dd></div>
   </dl>
+</section>
+
+<section class="section" id="system">
+  <h2 class="section-title"><span class="num">06</span><span><span data-l="en" lang="en">A system of linear equations</span><span data-l="ko" lang="ko">연립 일차방정식</span></span><span class="line"></span></h2>
+<p class="sl-p" data-l="en" lang="en">The stochastic linear bandit assumes the reward model</p>
+<p class="sl-p" data-l="ko" lang="ko">확률적 선형 밴딧은 보상 모델을 다음과 같이 가정한다.</p>
+  <p class="sl-d"><i>y</i><sub><i>a</i>,<i>t</i></sub> = <i>x</i><span class="ss"><span>⊤</span><span><i>a</i>,<i>t</i></span></span> <i>θ</i><sub>⋆</sub> + <i>η</i><sub><i>t</i></sub></p>
+<p class="sl-p" data-l="en" lang="en">which is a linear combination of the parameter. Stacking the <span class="sl-m"><i>K</i></span> arms of round <span class="sl-m"><i>t</i></span> (and dropping <span class="sl-m"><i>t</i></span> from the features), it reads as a system of linear equations,</p>
+<p class="sl-p" data-l="ko" lang="ko">이는 파라미터의 선형 결합이다. 라운드 <span class="sl-m"><i>t</i></span>의 <span class="sl-m"><i>K</i></span>개 팔을 쌓으면(특징에서 <span class="sl-m"><i>t</i></span>는 생략) 연립 일차방정식으로 볼 수 있다.</p>
+  <div class="sl-sys"><span><span class="bb">E</span>[<i>Y</i><sub><i>t</i></sub>] = <i>X</i><sup>⊤</sup> <i>θ</i><sub>⋆</sub> =</span><span class="sl-col"><span><i>x</i><sub>1,1</sub> <i>θ</i><sub>⋆,1</sub> + ⋯ + <i>x</i><sub>1,<i>d</i></sub> <i>θ</i><sub>⋆,<i>d</i></sub></span><span>⋮</span><span><i>x</i><sub><i>K</i>,1</sub> <i>θ</i><sub>⋆,1</sub> + ⋯ + <i>x</i><sub><i>K</i>,<i>d</i></sub> <i>θ</i><sub>⋆,<i>d</i></sub></span></span></div>
+<p class="sl-p" data-l="en" lang="en">where <span class="sl-m"><i>Y</i><sub><i>t</i></sub> = (<i>y</i><sub>1,<i>t</i></sub>, …, <i>y</i><sub><i>K</i>,<i>t</i></sub>) ∈ <span class="bb">R</span><sup><i>K</i></sup></span> and <span class="sl-m"><i>X</i> = [<i>x</i><sub>1</sub>, …, <i>x</i><sub><i>K</i></sub>] ∈ <span class="bb">R</span><sup><i>d</i>×<i>K</i></sup></span>. If <span class="sl-m"><i>X</i></span> has rank <span class="sl-m"><i>d</i></span>, the unknown parameter has one solution or none when <span class="sl-m"><i>d</i> &lt; <i>K</i></span>: exactly <span class="sl-m"><i>θ</i><sub>⋆</sub></span> for the mean <span class="sl-m"><span class="bb">E</span>[<i>Y</i><sub><i>t</i></sub>]</span>, but in general none for the noisy rewards, which is why <span class="sl-m"><i>θ</i><sub>⋆</sub></span> is estimated by least squares.</p>
+<p class="sl-p" data-l="ko" lang="ko">여기서 <span class="sl-m"><i>Y</i><sub><i>t</i></sub> = (<i>y</i><sub>1,<i>t</i></sub>, …, <i>y</i><sub><i>K</i>,<i>t</i></sub>) ∈ <span class="bb">R</span><sup><i>K</i></sup></span>, <span class="sl-m"><i>X</i> = [<i>x</i><sub>1</sub>, …, <i>x</i><sub><i>K</i></sub>] ∈ <span class="bb">R</span><sup><i>d</i>×<i>K</i></sup></span>이다. <span class="sl-m"><i>X</i></span>의 rank가 <span class="sl-m"><i>d</i></span>이면, <span class="sl-m"><i>d</i> &lt; <i>K</i></span>일 때 미지의 파라미터는 해가 하나이거나 없다. 평균 <span class="sl-m"><span class="bb">E</span>[<i>Y</i><sub><i>t</i></sub>]</span>에 대해서는 정확히 <span class="sl-m"><i>θ</i><sub>⋆</sub></span> 하나이고, 잡음이 섞인 보상에 대해서는 대개 해가 없으므로 <span class="sl-m"><i>θ</i><sub>⋆</sub></span>를 최소제곱으로 추정한다.</p>
 </section>
 
 <a class="sl-back" href="{{ '/pages/' | relative_url }}">← <span data-l="en" lang="en">All pages</span><span data-l="ko" lang="ko">페이지 목록</span></a>
