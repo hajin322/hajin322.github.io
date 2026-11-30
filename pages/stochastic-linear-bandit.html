@@ -1,0 +1,202 @@
+---
+layout: page
+title: "Stochastic Linear Bandit"
+description: "From the multi-armed bandit to the stochastic linear bandit: soft features, the reward model, the interaction loop and regret, and the linear reward model."
+permalink: /pages/stochastic-linear-bandit/
+---
+
+<style>
+/* ---------- page-scoped styles (Stochastic Linear Bandit) ---------- */
+@font-face { font-family: "CM Roman"; src: url("{{ '/assets/fonts/cm/KaTeX_Main-Regular.woff2' | relative_url }}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CM Math"; src: url("{{ '/assets/fonts/cm/KaTeX_Math-Italic.woff2' | relative_url }}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CM Cal"; src: url("{{ '/assets/fonts/cm/KaTeX_Caligraphic-Regular.woff2' | relative_url }}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "CM BB"; src: url("{{ '/assets/fonts/cm/KaTeX_AMS-Regular.woff2' | relative_url }}") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root { --cm: "CM Roman", "Noto Serif KR", serif; --cm-math: "CM Math", "CM Roman", serif; }
+.sl-m, .sl-d, .sl-rm dd, .sl-mx { font-family: var(--cm); }
+.sl-m i, .sl-d i, .sl-rm dd i, .sl-mx i { font-family: var(--cm-math); font-style: normal; }
+.sl-m .cal, .sl-d .cal, .sl-rm dd .cal { font-family: "CM Cal", var(--cm); }
+.sl-m .bb, .sl-d .bb, .sl-rm dd .bb, .sl-mx .bb { font-family: "CM BB", var(--cm); }
+.sl-m sub, .sl-m sup, .sl-d sub, .sl-d sup, .sl-rm sub, .sl-rm sup, .sl-mx sub, .sl-mx sup { font-size: 0.72em; line-height: 0; }
+.sl-m { font-size: 1.08em; color: var(--text); white-space: nowrap; }
+.ss { display: inline-flex; flex-direction: column; vertical-align: 0.5em; line-height: 1; font-size: 0.66em; margin: 0 0.15em 0 0.05em; }
+.ss > span { display: block; }
+
+.sl-head { padding: 2.5rem 0 0.5rem; }
+.sl-head h1 { font-size: clamp(2rem, 4.6vw, 2.8rem); line-height: 1.08; margin-bottom: 0.9rem; }
+.sl-lede, .sl-p { font-size: 0.97rem; color: var(--text-secondary); line-height: 1.8; margin: 0 0 0.9rem; max-width: 46rem; }
+.sl-lede[data-l="ko"], .sl-p[data-l="ko"] { line-height: 1.9; }
+.sl-d { font-size: 1.2rem; color: var(--text); text-align: center; margin: 0.4rem 0 1.1rem; overflow-x: auto; white-space: pre; padding: 0.2rem 0; }
+
+/* MAB vs CB feature matrices */
+.sl-vs { display: flex; align-items: center; justify-content: center; gap: 1.5rem 2.2rem; flex-wrap: wrap; margin: 1.2rem 0 0.4rem; }
+.sl-vs-mid { font-family: var(--font-display); font-style: italic; color: var(--text-muted); }
+.sl-mx { margin: 0; }
+.sl-mx figcaption { font-family: var(--font-display); font-weight: 700; font-size: 1rem; text-align: center; margin-bottom: 0.4rem; }
+.sl-mx-body { display: flex; align-items: center; gap: 0.7rem; }
+.sl-mx-grid { display: grid; grid-template-columns: repeat(4, 2.9rem); border-left: 1.5px solid var(--text); border-right: 1.5px solid var(--text); border-radius: 6px; padding: 0.15rem 0.35rem 0.3rem; }
+.sl-mx-grid .h { text-align: center; font-size: 1.05rem; padding: 0.15rem 0 0.3rem; border-bottom: 1px solid var(--border); margin-bottom: 0.2rem; }
+.sl-mx-grid .c { text-align: center; font-size: 0.98rem; padding: 0.22rem 0; margin: 1px; border-radius: 4px; color: var(--text);
+  background: rgba(37, 99, 235, calc(var(--v) * 0.32)); }
+.sl-mx-grid .c.e { background: none; color: var(--text-muted); }
+.sl-mx-dim { font-size: 1.05rem; color: var(--text-secondary); }
+
+/* interaction figure */
+.sl-fig { margin: 1rem 0 1.2rem; overflow-x: auto; }
+#slFig { display: block; width: 100%; min-width: 620px; height: auto; }
+#slFig text { font-family: var(--cm); }
+#slFig .lab { font-size: 19px; fill: var(--accent); }
+#slFig .lab-ink { font-size: 19px; fill: var(--text); }
+#slFig .m-acc { font-size: 19px; fill: var(--accent); }
+#slFig .m-acc.sm { font-size: 16px; }
+#slFig .m-ink { font-size: 21px; fill: var(--text); }
+#slFig .m-ink.big { font-size: 23px; }
+#slFig .s-mi { font-family: var(--cm-math); }
+#slFig .s-rm { font-family: var(--cm); }
+#slFig .s-cal { font-family: "CM Cal", var(--cm); }
+#slFig .s-bb { font-family: "CM BB", var(--cm); }
+#slFig .dots { font-size: 20px; fill: var(--text-muted); }
+#slFig .ink { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+#slFig .ink .dot { fill: var(--text); stroke: none; }
+#slFig .arc { fill: none; stroke: var(--text-secondary); stroke-width: 2; }
+#slFig .dbl { stroke: var(--text-secondary); stroke-width: 2; }
+#slFig .envbox { fill: none; stroke: var(--text); stroke-width: 2; stroke-dasharray: 9 6; }
+#slFig .ell { fill: none; stroke: rgba(37, 99, 235, 0.45); stroke-width: 2; }
+#slFig .sq, #slFig .tri { fill: var(--surface); stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+#slFig .rw { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 3 3; }
+#slFig .rw.on { fill: var(--text); stroke: var(--text); stroke-dasharray: none; }
+#slFig .brk { fill: none; stroke: var(--accent); stroke-width: 2.4; }
+
+/* reward model list */
+.sl-rm { margin: 0.6rem 0 0; border-top: 1px solid var(--border); max-width: 46rem; }
+.sl-rm > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.2rem 1.25rem; align-items: baseline; padding: 0.65rem 0.25rem; border-bottom: 1px solid var(--border); }
+.sl-rm dt { font-family: var(--font-display); font-weight: 700; font-size: 0.98rem; color: var(--text-muted); }
+.sl-rm dd { margin: 0; font-size: 1.1rem; color: var(--text-muted); white-space: nowrap; overflow-x: auto; }
+.sl-rm > div.on { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.sl-rm > div.on dt { color: var(--accent); }
+.sl-rm > div.on dd { color: var(--text); }
+
+.sl-back { display: inline-block; margin-top: 2.5rem; font-size: 0.85rem; color: var(--text-secondary); }
+.sl-back:hover { color: var(--accent); }
+@media (max-width: 680px) {
+  .sl-head { padding-top: 1.5rem; }
+  .sl-rm > div { grid-template-columns: 1fr; }
+  .sl-mx-grid { grid-template-columns: repeat(4, 2.5rem); }
+  .sl-d { font-size: 1.05rem; }
+}
+</style>
+
+<section class="sl-head">
+  <div class="hero-top">
+    <span class="hero-label">
+      <span class="dot"></span>
+      <span data-l="en" lang="en">Bandit algorithms</span>
+      <span data-l="ko" lang="ko">밴딧 알고리즘</span>
+    </span>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="ko" lang="ko">한국어</button>
+    </div>
+  </div>
+
+  <h1>Stochastic Linear Bandit</h1>
+<p class="sl-lede" data-l="en" lang="en">The stochastic linear bandit is, in effect, the representative problem of bandit theory research. This page sets it up from the multi-armed bandit, one step at a time.</p>
+<p class="sl-lede" data-l="ko" lang="ko">확률적 선형 밴딧은 사실상 밴딧 이론 연구의 대표 문제다. 이 페이지는 다중 슬롯 밴딧(MAB)에서 출발해 한 단계씩 문제를 세운다.</p>
+</section>
+
+<section class="section" id="features">
+  <h2 class="section-title"><span class="num">01</span><span><span data-l="en" lang="en">From MAB to contextual bandits</span><span data-l="ko" lang="ko">MAB에서 contextual bandit으로</span></span><span class="line"></span></h2>
+<p class="sl-p" data-l="en" lang="en">A contextual bandit is a relaxation of the MAB in which the features of the arms are given softly. The MAB serves each arm as a one-hot vector of 0s and 1s in <span class="sl-m"><span class="bb">R</span><sup><i>K</i></sup></span>, while a contextual bandit serves it as a soft vector in <span class="sl-m"><span class="bb">R</span><sup><i>d</i></sup></span>, where <span class="sl-m"><i>d</i></span> is independent of <span class="sl-m"><i>K</i></span>.</p>
+<p class="sl-p" data-l="ko" lang="ko">Contextual bandit은 팔의 특징이 부드럽게(soft) 주어지는 MAB의 완화다. MAB는 각 팔을 <span class="sl-m"><span class="bb">R</span><sup><i>K</i></sup></span>의 0/1 원-핫 벡터로 주고, contextual bandit은 <span class="sl-m"><span class="bb">R</span><sup><i>d</i></sup></span>의 실수 벡터로 준다. 이때 <span class="sl-m"><i>d</i></span>는 <span class="sl-m"><i>K</i></span>와 무관하다.</p>
+  <div class="sl-vs">
+    <figure class="sl-mx"><figcaption>MAB</figcaption><div class="sl-mx-body"><div class="sl-mx-grid"><span class="h"><i>x</i><sub>1</sub></span><span class="h"><i>x</i><sub>2</sub></span><span class="h">⋯</span><span class="h"><i>x</i><sub><i>K</i></sub></span><span class="c" style="--v:1.0">1</span><span class="c" style="--v:0.0">0</span><span class="c e">⋯</span><span class="c" style="--v:0.0">0</span><span class="c" style="--v:0.0">0</span><span class="c" style="--v:1.0">1</span><span class="c e">⋯</span><span class="c" style="--v:0.0">0</span><span class="c e">⋮</span><span class="c e">⋮</span><span class="c e">⋱</span><span class="c e">⋮</span><span class="c" style="--v:0.0">0</span><span class="c" style="--v:0.0">0</span><span class="c e">⋯</span><span class="c" style="--v:1.0">1</span></div><span class="sl-mx-dim">∈ <span class="bb">R</span><sup><i>K</i></sup></span></div></figure>
+    <span class="sl-vs-mid">vs</span>
+    <figure class="sl-mx"><figcaption>CB</figcaption><div class="sl-mx-body"><div class="sl-mx-grid"><span class="h"><i>x</i><sub>1</sub></span><span class="h"><i>x</i><sub>2</sub></span><span class="h">⋯</span><span class="h"><i>x</i><sub><i>K</i></sub></span><span class="c" style="--v:0.2">0.2</span><span class="c" style="--v:0.6">0.6</span><span class="c e">⋯</span><span class="c" style="--v:0.1">0.1</span><span class="c" style="--v:0.5">0.5</span><span class="c" style="--v:0.3">0.3</span><span class="c e">⋯</span><span class="c" style="--v:0.2">0.2</span><span class="c e">⋮</span><span class="c e">⋮</span><span class="c e">⋱</span><span class="c e">⋮</span><span class="c" style="--v:0.3">0.3</span><span class="c" style="--v:0.1">0.1</span><span class="c e">⋯</span><span class="c" style="--v:0.7">0.7</span></div><span class="sl-mx-dim">∈ <span class="bb">R</span><sup><i>d</i></sup></span></div></figure>
+  </div>
+</section>
+
+<section class="section" id="reward-model">
+  <h2 class="section-title"><span class="num">02</span><span><span data-l="en" lang="en">Reward model</span><span data-l="ko" lang="ko">보상 모델</span></span><span class="line"></span></h2>
+<p class="sl-p" data-l="en" lang="en">The reward of arm <span class="sl-m"><i>a</i></span> in round <span class="sl-m"><i>t</i></span> is then defined as</p>
+<p class="sl-p" data-l="ko" lang="ko">그러면 라운드 <span class="sl-m"><i>t</i></span>에서 팔 <span class="sl-m"><i>a</i></span>의 보상은 다음과 같이 정의된다.</p>
+  <p class="sl-d"><i>y</i><sub><i>a</i>,<i>t</i></sub> = <i>f</i><sub>⋆</sub>(<i>x</i><sub><i>a</i>,<i>t</i></sub>) + <i>η</i><sub><i>t</i></sub></p>
+<p class="sl-p" data-l="en" lang="en">where <span class="sl-m"><i>f</i><sub>⋆</sub></span> is the true model given the feature <span class="sl-m"><i>x</i><sub><i>a</i>,<i>t</i></sub></span>, and <span class="sl-m"><i>η</i><sub><i>t</i></sub></span> is sub-Gaussian noise with <span class="sl-m"><span class="bb">E</span>[<i>η</i><sub><i>t</i></sub> | <span class="cal">H</span><sub><i>t</i>−1</sub>] = 0</span>. This is the model assumption, as in machine learning.</p>
+<p class="sl-p" data-l="ko" lang="ko">여기서 <span class="sl-m"><i>f</i><sub>⋆</sub></span>는 특징 <span class="sl-m"><i>x</i><sub><i>a</i>,<i>t</i></sub></span>가 주어졌을 때의 참 모델이고, <span class="sl-m"><i>η</i><sub><i>t</i></sub></span>는 <span class="sl-m"><span class="bb">E</span>[<i>η</i><sub><i>t</i></sub> | <span class="cal">H</span><sub><i>t</i>−1</sub>] = 0</span>인 sub-Gaussian 잡음이다. 기계학습에서와 같은 모델 가정이다.</p>
+</section>
+
+<section class="section" id="interaction">
+  <h2 class="section-title"><span class="num">03</span><span><span data-l="en" lang="en">Interaction and regret</span><span data-l="ko" lang="ko">상호작용과 regret</span></span><span class="line"></span></h2>
+<p class="sl-p" data-l="en" lang="en">The agent interacts with the environment as below. Each round it sees the contexts <span class="sl-m"><i>x</i><sup><i>t</i></sup></span>, chooses an arm <span class="sl-m"><i>a</i> ∈ [<i>K</i>]</span>, and observes only that arm's reward <span class="sl-m"><i>y</i><sub><i>a</i>,<i>t</i></sub></span>.</p>
+<p class="sl-p" data-l="ko" lang="ko">에이전트는 아래처럼 환경과 상호작용한다. 매 라운드 맥락 <span class="sl-m"><i>x</i><sup><i>t</i></sup></span>를 보고 팔 <span class="sl-m"><i>a</i> ∈ [<i>K</i>]</span>를 고른 뒤, 그 팔의 보상 <span class="sl-m"><i>y</i><sub><i>a</i>,<i>t</i></sub></span>만 관측한다.</p>
+  <div class="sl-fig"><svg id="slFig" viewBox="0 0 990 480" role="img" aria-label="An agent chooses an arm, the environment returns that arm's reward"><defs><marker id="slAr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--text-secondary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="slAr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="var(--text-secondary)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g transform="translate(40 150)" class="ink"><rect x="0" y="12" width="58" height="46" rx="6"/><line x1="10" y1="12" x2="6" y2="0"/><line x1="48" y1="12" x2="52" y2="0"/><circle cx="20" cy="35" r="3.6" class="dot"/><circle cx="38" cy="35" r="3.6" class="dot"/></g>
+<text x="69" y="236" class="lab-ink" text-anchor="middle">agent</text>
+<text x="112" y="196" class="m-ink" text-anchor="start"><tspan class="s-mi">π</tspan><tspan dy="-8" font-size="72%"><tspan class="s-mi">t</tspan></tspan><tspan dy="8"> </tspan></text>
+<path d="M142 165 C 230 95, 330 70, 438 100" class="arc" marker-end="url(#slAr)"/>
+<path d="M412 262 C 330 330, 220 320, 140 210" class="arc" marker-end="url(#slAr)"/>
+<text x="290" y="38" class="lab" text-anchor="middle">decision structure</text>
+<text x="290" y="64" class="m-acc" text-anchor="middle"><tspan class="s-mi">a</tspan><tspan class="s-rm"> </tspan><tspan class="s-rm">∈</tspan><tspan class="s-rm"> </tspan><tspan class="s-rm">[</tspan><tspan class="s-mi">K</tspan><tspan class="s-rm">]</tspan></text>
+<text x="280" y="358" class="lab" text-anchor="middle">data collection</text>
+<rect x="415" y="14" width="420" height="388" rx="16" class="envbox"/>
+<text x="625" y="42" class="lab" text-anchor="middle">temporal context</text>
+<ellipse cx="642" cy="100" rx="168" ry="34" class="ell"/>
+<text x="452" y="106" class="m-ink big" text-anchor="start"><tspan class="s-mi">x</tspan><tspan dy="-8" font-size="72%"><tspan class="s-mi">t</tspan></tspan><tspan dy="8"> </tspan></text>
+<rect x="496" y="84" width="32" height="32" rx="3" class="sq"/>
+<rect x="570" y="84" width="32" height="32" rx="3" class="sq"/>
+<rect x="644" y="84" width="32" height="32" rx="3" class="sq"/>
+<rect x="744" y="84" width="32" height="32" rx="3" class="sq"/>
+<text x="710" y="105" class="dots" text-anchor="middle">⋯</text>
+<line x1="466" y1="128" x2="466" y2="234" class="dbl" marker-start="url(#slAr2)" marker-end="url(#slAr)"/>
+<text x="488" y="156" class="lab" text-anchor="start">reward model</text>
+<text x="488" y="186" class="m-acc" text-anchor="start"><tspan class="s-mi">y</tspan><tspan dy="6" font-size="72%"><tspan class="s-mi">a</tspan><tspan class="s-rm">,</tspan><tspan class="s-mi">t</tspan></tspan><tspan class="s-rm" dy="-6"> </tspan><tspan class="s-rm">=</tspan><tspan class="s-rm"> </tspan><tspan class="s-mi">f</tspan><tspan dy="6" font-size="72%"><tspan class="s-rm">⋆</tspan></tspan><tspan class="s-rm" dy="-6">(</tspan><tspan class="s-mi">x</tspan><tspan dy="6" font-size="72%"><tspan class="s-mi">a</tspan><tspan class="s-rm">,</tspan><tspan class="s-mi">t</tspan></tspan><tspan class="s-rm" dy="-6">)</tspan><tspan class="s-rm"> </tspan><tspan class="s-rm">+</tspan><tspan class="s-rm"> </tspan><tspan class="s-mi">η</tspan><tspan dy="6" font-size="72%"><tspan class="s-mi">t</tspan></tspan><tspan dy="-6"> </tspan></text>
+<text x="488" y="212" class="m-acc sm" text-anchor="start"><tspan class="s-bb">E</tspan><tspan class="s-rm">[</tspan><tspan class="s-mi">η</tspan><tspan dy="6" font-size="72%"><tspan class="s-mi">t</tspan></tspan><tspan class="s-rm" dy="-6"> </tspan><tspan class="s-rm">|</tspan><tspan class="s-rm"> </tspan><tspan class="s-cal">H</tspan><tspan dy="6" font-size="72%"><tspan class="s-mi">t</tspan><tspan class="s-rm">−</tspan><tspan class="s-rm">1</tspan></tspan><tspan class="s-rm" dy="-6">]</tspan><tspan class="s-rm"> </tspan><tspan class="s-rm">=</tspan><tspan class="s-rm"> </tspan><tspan class="s-rm">0</tspan></text>
+<ellipse cx="642" cy="300" rx="168" ry="62" class="ell"/>
+<text x="452" y="276" class="m-ink big" text-anchor="start"><tspan class="s-mi">y</tspan><tspan dy="-8" font-size="72%"><tspan class="s-mi">t</tspan></tspan><tspan dy="8"> </tspan></text>
+<text x="452" y="336" class="m-ink big" text-anchor="start"><tspan class="s-mi">o</tspan><tspan dy="-8" font-size="72%"><tspan class="s-mi">t</tspan></tspan><tspan dy="8"> </tspan></text>
+<circle cx="512" cy="256" r="8" class="rw"/>
+<circle cx="512" cy="274" r="8" class="rw on"/>
+<circle cx="512" cy="292" r="8" class="rw"/>
+<path d="M512 318 L527 345 L497 345 Z" class="tri"/>
+<circle cx="586" cy="256" r="8" class="rw on"/>
+<circle cx="586" cy="274" r="8" class="rw"/>
+<circle cx="586" cy="292" r="8" class="rw"/>
+<path d="M586 318 L601 345 L571 345 Z" class="tri"/>
+<circle cx="660" cy="256" r="8" class="rw"/>
+<circle cx="660" cy="274" r="8" class="rw"/>
+<circle cx="660" cy="292" r="8" class="rw on"/>
+<path d="M660 318 L675 345 L645 345 Z" class="tri"/>
+<circle cx="760" cy="256" r="8" class="rw"/>
+<circle cx="760" cy="274" r="8" class="rw on"/>
+<circle cx="760" cy="292" r="8" class="rw"/>
+<path d="M760 318 L775 345 L745 345 Z" class="tri"/>
+<text x="710" y="276" class="dots" text-anchor="middle">⋯</text>
+<text x="710" y="338" class="dots" text-anchor="middle">⋯</text>
+<text x="625" y="390" class="lab" text-anchor="middle">reward feedback</text>
+<text x="850" y="38" class="lab" text-anchor="start">data generation</text>
+<text x="850" y="62" class="lab" text-anchor="start">stochastic</text>
+<g transform="translate(912 186)" class="ink"><circle r="22"/><ellipse rx="9" ry="22"/><line x1="-20" y1="-8" x2="20" y2="-8"/><line x1="-20" y1="8" x2="20" y2="8"/></g>
+<text x="912" y="236" class="lab-ink" text-anchor="middle">environment</text>
+<path d="M492 420 V432 H792 V420" class="brk"/>
+<text x="642" y="462" class="lab" text-anchor="middle">Σ (best reward − my reward)</text>
+<text x="280" y="452" class="lab" text-anchor="middle">learning objective</text></svg></div>
+<p class="sl-p" data-l="en" lang="en">The learning objective is to minimize the regret,</p>
+<p class="sl-p" data-l="ko" lang="ko">학습 목표는 regret을 최소화하는 것이다.</p>
+  <p class="sl-d"><i>R</i><sub><i>T</i></sub> = Σ<span class="ss"><span><i>T</i></span><span><i>t</i>=1</span></span> ( max<sub><i>a</i></sub> <i>f</i><sub>⋆</sub>(<i>x</i><sub><i>a</i>,<i>t</i></sub>) − <i>f</i><sub>⋆</sub>(<i>x</i><sub><i>a</i><sub><i>t</i></sub>,<i>t</i></sub>) ).</p>
+</section>
+
+<section class="section" id="factors">
+  <h2 class="section-title"><span class="num">04</span><span><span data-l="en" lang="en">Deforming the framework</span><span data-l="ko" lang="ko">프레임워크의 변형</span></span><span class="line"></span></h2>
+<p class="sl-p" data-l="en" lang="en">The contextual bandit framework deforms along several factors. The learning objective can be best arm identification instead of regret, the temporal context can be other than static, and the data generation can be arbitrary or adversarial.</p>
+<p class="sl-p" data-l="ko" lang="ko">Contextual bandit 프레임워크는 여러 요소를 따라 변형된다. 학습 목표는 regret 대신 best arm identification이 될 수 있고, 시간적 맥락은 정적이지 않을 수 있으며, 데이터 생성은 임의적이거나 적대적일 수 있다.</p>
+</section>
+
+<section class="section" id="linear">
+  <h2 class="section-title"><span class="num">05</span><span><span data-l="en" lang="en">Linear reward model</span><span data-l="ko" lang="ko">선형 보상 모델</span></span><span class="line"></span></h2>
+<p class="sl-p" data-l="en" lang="en">The main point of the research is the reward model. It can be assumed linear, generalized linear, or a function approximation, and here we look into the linear bandit.</p>
+<p class="sl-p" data-l="ko" lang="ko">연구의 핵심은 보상 모델이다. 보상 모델은 선형, 일반화 선형, 함수 근사로 가정할 수 있고, 여기서는 선형 밴딧을 들여다본다.</p>
+  <dl class="sl-rm">
+    <div class="on"><dt>Linear</dt><dd><i>f</i><sub>⋆</sub>(<i>x</i>) = ⟨<i>x</i>, <i>θ</i><sub>⋆</sub>⟩,   <i>θ</i><sub>⋆</sub> ∈ <span class="bb">R</span><sup><i>d</i></sup></dd></div>
+    <div><dt>Generalized linear</dt><dd><i>f</i><sub>⋆</sub>(<i>x</i>) = <i>μ</i>(⟨<i>x</i>, <i>θ</i><sub>⋆</sub>⟩)</dd></div>
+    <div><dt>Function approximation</dt><dd><i>f</i><sub>⋆</sub> ∈ <span class="cal">F</span></dd></div>
+  </dl>
+</section>
+
+<a class="sl-back" href="{{ '/pages/' | relative_url }}">← <span data-l="en" lang="en">All pages</span><span data-l="ko" lang="ko">페이지 목록</span></a>
