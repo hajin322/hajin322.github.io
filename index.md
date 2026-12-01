@@ -9,8 +9,8 @@ permalink: /
 <div class="hero-top">
   <span class="hero-label">
     <span class="dot"></span>
-    <span data-l="en" lang="en">Student Researcher · SIAI Lab</span>
-    <span data-l="ko" lang="ko">학생 연구원 · 통계적 상호작용 AI 연구실</span>
+    <span data-l="en" lang="en">Master's Student · SIAI Lab</span>
+    <span data-l="ko" lang="ko">석사과정생 · 통계적 상호작용 AI 연구실</span>
   </span>
   <div class="lang-toggle" role="group" aria-label="Language / 언어">
     <button type="button" data-lang="en">EN</button>
@@ -34,36 +34,29 @@ permalink: /
 </span></h2>
 
 <p class="hero-tagline" data-l="en" lang="en">
-  I am a student researcher at <strong><a class="person" href="https://www.siai.cau.ac.kr">SIAI Lab</a></strong>, Chung-Ang University,
-  under the supervision of <strong><a class="person" href="https://scholar.google.com/citations?user=YRuPBq4AAAAJ&amp;hl=ko">Prof. Wonyoung Kim</a></strong>. I work on
-  bandit theory and sequential decision-making.
+  I am a master's student at <strong><a class="person" href="https://www.siai.cau.ac.kr">SIAI Lab</a></strong>, Chung-Ang University (Seoul, Korea), advised by <strong><a class="person" href="https://scholar.google.com/citations?user=YRuPBq4AAAAJ&amp;hl=ko">Prof. Wonyoung Kim</a></strong>.
+  I work on sequential decision-making under partial observability and robust estimation under bandit feedback,
+  with a focus on best arm identification in linear bandits with partially observable features, where I design algorithms and prove what they can guarantee.
+  This work is in progress: a workshop paper has been accepted at the NeurIPS 2026 MLxOR Workshop, and a patent application is in preparation.
 </p>
 
 <p class="hero-tagline" data-l="ko" lang="ko">
-  불완전한 데이터 정보가 주어진 상황 속에서도 알고리즘의 성능을 보장하는 의사결정 AI를 연구합니다. 중앙대학교 <strong><a class="person" href="https://www.siai.cau.ac.kr">SIAI 연구실</a></strong>에서 <strong><a class="person" href="https://scholar.google.com/citations?user=YRuPBq4AAAAJ&amp;hl=ko">김원영 교수님</a></strong>의 지도 하에 밴딧 이론과 순차적 의사결정을 연구하는 학생 연구원, 김상진입니다.
+  중앙대학교(서울) <strong><a class="person" href="https://www.siai.cau.ac.kr">SIAI 연구실</a></strong>에서 <strong><a class="person" href="https://scholar.google.com/citations?user=YRuPBq4AAAAJ&amp;hl=ko">김원영 교수님</a></strong>의 지도를 받는 석사과정생입니다.
+  부분 관측 환경에서의 순차적 의사결정과 밴딧 피드백 아래의 강건한 추정을 연구하며,
+  특히 특징이 부분적으로만 관측되는 선형 밴딧에서의 최적 팔 식별(best arm identification)에 집중해 알고리즘을 설계하고 그 성능을 증명합니다.
+  연구는 진행 중이며, 워크숍 논문이 NeurIPS 2026 MLxOR Workshop에 채택되었고 특허 출원을 준비하고 있습니다.
 </p>
 
 <p class="hero-tagline" data-l="en" lang="en">
-  <strong>From uncertainty to guarantees</strong>:
-  I design decision-making algorithms for settings where the features that determine rewards are only partially observed, and prove what they can promise.
-  Concretely, I work on bandits under latent structure where unobserved features bias the reward model in ways more data doesn't fix.
-  The longer aim is to carry these guarantees into settings where the consequences of a decision persist, not just the decision itself.
+  I plan to apply to PhD programs in the US in 2028.
+  There, I want to carry these guarantees into broader machine learning, starting with my ongoing work on neural linear bandits and moving from bandits to machine learning frameworks that require efficient decisions under bandit feedback.
+  Building on this research experience, I hope to tackle machine learning problems in which the features of the decision set are only partially observed, in particular how a representation can be learned from such features under bandit feedback.
 </p>
 
 <p class="hero-tagline" data-l="ko" lang="ko">
-  <strong>불확실성을 이론적으로 보장하고자 합니다.</strong>
-  에이전트 문제의 목표 척도인 보상에 대해, 그 보상을 결정하는 데이터 특징이 일부 손실된 환경에서 의사결정 알고리즘을 설계합니다. 또한 그 알고리즘의 성능을 통계 이론으로 증명하여 검증 가능한 방법론을 제시합니다.
-  구체적으로는 손실된 데이터 특징이 보상 모델을 편향시키고, 데이터 표본과 상관없이 모델이 오류를 일으키는 잠재 구조 하에서의 밴딧 문제를 다룹니다.
-  나아가 해당 문제 환경에 강화학습, 희소성, 비선형성 문제를 접목하여 일반화 가능한 의사결정 방법론 개발을 목표로 하고 있습니다.
-</p>
-
-<p class="hero-tagline" data-l="en" lang="en">
-  I plan to apply for PhD programs in 2028, at the intersection of
-  computer science and statistics.
-</p>
-
-<p class="hero-tagline" data-l="ko" lang="ko">
-  2028년에 컴퓨터과학(CS)과 통계학(Stat)을 이루는 분야의 박사 과정에 지원할 계획입니다.
+  2028년에 미국 박사과정에 지원할 계획입니다.
+  박사과정에서는 이 보장을 더 넓은 기계학습으로 확장하고 싶습니다. 현재 진행 중인 neural linear bandit 연구에서 출발해, 밴딧을 넘어 밴딧 피드백 아래에서 효율적인 결정이 필요한 기계학습 프레임워크로 나아가려 합니다.
+  이러한 연구 경험을 바탕으로, 의사결정 집합의 특징이 부분적으로만 관측되는 기계학습 문제, 특히 그런 특징으로부터 밴딧 피드백 아래에서 표현을 어떻게 학습할 수 있는지를 다루고 싶습니다.
 </p>
 
 <div class="hero-links">
