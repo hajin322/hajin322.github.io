@@ -74,10 +74,9 @@ permalink: /
 <section class="section" id="publications">
   <h2 class="section-title">
     <span class="num">01</span>
-    <span><span data-l="en" lang="en">Publications</span><span data-l="ko" lang="ko">논문</span></span>
+    <span><span data-l="en" lang="en">Publications and patent</span><span data-l="ko" lang="ko">논문 및 특허</span></span>
     <span class="line"></span>
   </h2>
-
   <p class="cv-lead"><span data-l="en" lang="en">Workshop Papers</span><span data-l="ko" lang="ko">워크샵 논문</span></p>
   <div class="cv-list">
     <div class="cv-item">
@@ -87,97 +86,273 @@ permalink: /
       </div>
       <p class="cv-body" data-l="en" lang="en">
         <strong>Sangjin Kim</strong>, Wonyoung Kim&#42;<br>
-        NeurIPS 2026 MLxOR Workshop
+        Second Workshop on MLxOR, NeurIPS 2026
       </p>
       <p class="cv-body" data-l="ko" lang="ko">
         <strong>김상진</strong>, 김원영&#42;<br>
-        NeurIPS 2026 MLxOR 워크샵
+        NeurIPS 2026 제2회 MLxOR 워크샵
+      </p>
+    </div>
+  </div>
+  <p class="cv-lead"><span data-l="en" lang="en">Patent</span><span data-l="ko" lang="ko">특허</span></p>
+  <div class="cv-list">
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name">Method for Selecting Candidate Alternative and Apparatus Thereof</span>
+        <span class="cv-when"><span data-l="en" lang="en">In preparation</span><span data-l="ko" lang="ko">준비 중</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        <strong>Sangjin Kim</strong>, Wonyoung Kim&#42;<br>
+        Korean Patent Application
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        <strong>김상진</strong>, 김원영&#42;<br>
+        국내 특허 출원
       </p>
     </div>
   </div>
   <p class="cv-note"><span data-l="en" lang="en">&#42;: Advisor</span><span data-l="ko" lang="ko">&#42;: 지도교수</span></p>
 </section>
 
-<section class="section" id="education">
+<section class="section" id="research">
   <h2 class="section-title">
     <span class="num">02</span>
+    <span><span data-l="en" lang="en">Research experience</span><span data-l="ko" lang="ko">연구 경력</span></span>
+    <span class="line"></span>
+  </h2>
+  <div class="cv-list">
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name"><span data-l="en" lang="en">SIAI Lab, Student Researcher</span><span data-l="ko" lang="ko">SIAI 연구실, 학생 연구원</span></span>
+        <span class="cv-when"><span data-l="en" lang="en">Sep. 2025 – Present</span><span data-l="ko" lang="ko">2025년 9월 – 현재</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        <strong>Advisor:</strong> Dr. Wonyoung Kim<br>
+        <strong>Best Arm Identification in Linear Bandits with Partially Observable Features.</strong> Formulated best arm identification in linear bandits where only a subset of features is observed and the unobserved ones can shift the rewards. Developed Orthogonal Augmentation (OA), which splits the rewards into the column space of the observed feature matrix and its orthogonal complement, and proposed the CoLF algorithm, which samples by a mixed G-optimal design, augments features through OA, and imputes missing rewards with a doubly robust estimator.<br>
+        <strong>Neural Linear Bandits</strong> (ongoing).
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        <strong>지도교수:</strong> 김원영 교수<br>
+        <strong>부분 관측 특징을 가진 선형 밴딧에서의 최적 팔 식별.</strong> 특징의 일부만 관측되고 관측되지 않은 특징이 보상을 바꿀 수 있는 선형 밴딧의 최적 팔 식별 문제를 정식화했습니다. 보상을 관측 특징 행렬의 열공간 성분과 그 직교 여공간 성분으로 나누는 Orthogonal Augmentation(OA)을 개발하고, 혼합 G-최적 설계로 표본을 배분하고 OA로 특징을 보강하며 이중 강건(DR) 추정량으로 누락된 보상을 대체하는 CoLF 알고리즘을 제안했습니다.<br>
+        <strong>Neural Linear Bandits</strong> (진행 중).
+      </p>
+    </div>
+  </div>
+  <p class="cv-lead"><span data-l="en" lang="en">Funded research projects</span><span data-l="ko" lang="ko">연구 과제</span></p>
+  <div class="cv-list">
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name">Decision Making Agent Learning Partially Observable Covariate with Maximally Explainable Basis Augmentation</span>
+        <span class="cv-when"><span data-l="en" lang="en">Mar. 2026 – Feb. 2027</span><span data-l="ko" lang="ko">2026년 3월 – 2027년 2월</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        Research Assistant · Ministry of Science and ICT (MSIT), Korea · PI: Dr. Wonyoung Kim
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        연구 보조원 · 과학기술정보통신부 · 연구책임자: 김원영 교수
+      </p>
+    </div>
+
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name">Sequential Decision Making Algorithm with Partially Observable Features</span>
+        <span class="cv-when"><span data-l="en" lang="en">Sep. 2025 – Aug. 2026</span><span data-l="ko" lang="ko">2025년 9월 – 2026년 8월</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        Research Assistant · Ministry of Science and ICT (MSIT), Korea · PI: Dr. Wonyoung Kim
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        연구 보조원 · 과학기술정보통신부 · 연구책임자: 김원영 교수
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<section class="section" id="projects">
+  <h2 class="section-title">
+    <span class="num">03</span>
+    <span><span data-l="en" lang="en">Projects</span><span data-l="ko" lang="ko">프로젝트</span></span>
+    <span class="line"></span>
+  </h2>
+  <div class="cv-list">
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name">Prompt Unexplained on CLIP Zero-Shot Classification</span>
+        <span class="cv-when"><span data-l="en" lang="en">Sep. 2026 – Present</span><span data-l="ko" lang="ko">2026년 9월 – 현재</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        <em>CUAI (Chung-Ang University AI Society), Data Analysis Track · Team project</em><br>
+        Studied why CLIP zero-shot accuracy varies by more than 10 percentage points across prompt templates, by projecting the template-by-class accuracy matrix onto PCA-based text-embedding features. 48–65% of the noise-corrected variation remains unexplained, so prompt quality must be assessed by sampling rather than predicted from embeddings. Preparing the paper for the CUAI Winter Conference.
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        <em>CUAI (중앙대학교 AI 학회), 데이터 분석 트랙 · 팀 프로젝트</em><br>
+        프롬프트 템플릿에 따라 CLIP 제로샷 정확도가 10%p 넘게 달라지는 이유를, 템플릿×클래스 정확도 행렬을 PCA 기반 텍스트 임베딩 특징에 사영해 분석했습니다. 잡음을 보정한 변동의 48–65%가 설명되지 않아, 프롬프트 품질은 임베딩으로 예측하기보다 샘플링으로 평가해야 함을 보였습니다. CUAI 겨울 학술대회 투고를 준비하고 있습니다.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<section class="section" id="education">
+  <h2 class="section-title">
+    <span class="num">04</span>
     <span><span data-l="en" lang="en">Education</span><span data-l="ko" lang="ko">학력</span></span>
     <span class="line"></span>
   </h2>
-
   <div class="cv-list">
     <div class="cv-item">
       <div class="cv-top">
         <span class="cv-name"><span data-l="en" lang="en">Chung-Ang University</span><span data-l="ko" lang="ko">중앙대학교</span></span>
-        <span class="cv-when"><span data-l="en" lang="en">Expected Feb. 2028</span><span data-l="ko" lang="ko">2028년 2월 예정</span></span>
+        <span class="cv-when"><span data-l="en" lang="en">Sep. 2026 – Feb. 2028 (expected)</span><span data-l="ko" lang="ko">2026년 9월 – 2028년 2월 (예정)</span></span>
       </div>
       <p class="cv-body" data-l="en" lang="en">
-        Master of Science in Artificial Intelligence<br>
-        Dissertation: “Sequential Decision Making under Partial Observability”<br>
-        <strong>Advisor:</strong> Dr. Wonyoung Kim
+        Master of Science in Artificial Intelligence
       </p>
       <p class="cv-body" data-l="ko" lang="ko">
-        AI학과 석사<br>
-        학위논문: “부분 관측성 하에서의 순차적 의사결정 (Sequential Decision Making under Partial Observability)”<br>
-        <strong>지도교수:</strong> 김원영 교수
+        AI학과 석사
       </p>
     </div>
 
     <div class="cv-item">
       <div class="cv-top">
         <span class="cv-name"><span data-l="en" lang="en">Chung-Ang University</span><span data-l="ko" lang="ko">중앙대학교</span></span>
-        <span class="cv-when"><span data-l="en" lang="en">Aug. 2026</span><span data-l="ko" lang="ko">2026년 8월</span></span>
+        <span class="cv-when"><span data-l="en" lang="en">Mar. 2021 – Aug. 2026</span><span data-l="ko" lang="ko">2021년 3월 – 2026년 8월</span></span>
       </div>
       <p class="cv-body" data-l="en" lang="en">
         Bachelor of Science in Artificial Intelligence<br>
-        Graduated <strong>Magna Cum Laude</strong>
+        <strong>Magna Cum Laude</strong>, GPA 3.65/4.0
       </p>
       <p class="cv-body" data-l="ko" lang="ko">
         AI학과 학사<br>
-        <strong>우등 졸업</strong> (Magna Cum Laude)
+        <strong>우등 졸업</strong> (Magna Cum Laude), 평점 3.65/4.0
       </p>
     </div>
   </div>
+
 </section>
 
 <section class="section" id="teaching">
   <h2 class="section-title">
-    <span class="num">03</span>
+    <span class="num">05</span>
     <span><span data-l="en" lang="en">Teaching experience</span><span data-l="ko" lang="ko">강의 경력</span></span>
     <span class="line"></span>
   </h2>
-
-  <p class="cv-lead"><span data-l="en" lang="en">Teaching Assistant</span><span data-l="ko" lang="ko">조교 (TA)</span></p>
+  <p class="cv-lead"><span data-l="en" lang="en">Teaching Assistant, Chung-Ang University</span><span data-l="ko" lang="ko">조교 (TA), 중앙대학교</span></p>
   <div class="cv-list">
-    <div class="cv-item">
-      <div class="cv-top">
-        <span class="cv-name"><span data-l="en" lang="en">Data and AI Literacy</span><span data-l="ko" lang="ko">데이터와 AI 리터러시</span></span>
-        <span class="cv-when"><span data-l="en" lang="en">Winter 2026</span><span data-l="ko" lang="ko">2026년 겨울학기</span></span>
-      </div>
-    </div>
     <div class="cv-item">
       <div class="cv-top">
         <span class="cv-name"><span data-l="en" lang="en">Reinforcement Learning</span><span data-l="ko" lang="ko">강화학습</span></span>
         <span class="cv-when"><span data-l="en" lang="en">Fall 2026</span><span data-l="ko" lang="ko">2026년 2학기</span></span>
       </div>
+      <p class="cv-body" data-l="en" lang="en">
+        Supported a class of 22 students on multi-armed bandit theory, exercises and assignments.
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        22명 수강생의 다중 슬롯 밴딧 이론 이해와 실습, 과제를 지원했습니다.
+      </p>
     </div>
+
     <div class="cv-item">
       <div class="cv-top">
-        <span class="cv-name"><span data-l="en" lang="en">AI Project 2 &#42;&#42;</span><span data-l="ko" lang="ko">인공지능 프로젝트 2 &#42;&#42;</span></span>
+        <span class="cv-name"><span data-l="en" lang="en">Artificial Intelligence Project 2</span><span data-l="ko" lang="ko">인공지능 프로젝트 2</span></span>
         <span class="cv-when"><span data-l="en" lang="en">Fall 2026</span><span data-l="ko" lang="ko">2026년 2학기</span></span>
       </div>
+      <p class="cv-body" data-l="en" lang="en">
+        Supported a class of 15 students with computing resources and assignments.
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        15명 수강생의 컴퓨팅 자원 사용과 과제를 지원했습니다.
+      </p>
+    </div>
+
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name"><span data-l="en" lang="en">Data &amp; AI Literacy</span><span data-l="ko" lang="ko">데이터와 AI 리터러시</span></span>
+        <span class="cv-when"><span data-l="en" lang="en">Winter 2026</span><span data-l="ko" lang="ko">2026년 겨울학기</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        One of two TAs for a cohort of 1,286 incoming students.
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        신입생 1,286명을 맡은 두 명의 조교 중 한 명이었습니다.
+      </p>
     </div>
   </div>
-  <p class="cv-note"><span data-l="en" lang="en">&#42;&#42; given in English</span><span data-l="ko" lang="ko">&#42;&#42; 영어 강의</span></p>
+
+</section>
+
+<section class="section" id="service">
+  <h2 class="section-title">
+    <span class="num">06</span>
+    <span><span data-l="en" lang="en">Service and activities</span><span data-l="ko" lang="ko">학술 활동</span></span>
+    <span class="line"></span>
+  </h2>
+  <p class="cv-lead"><span data-l="en" lang="en">Academic service</span><span data-l="ko" lang="ko">학술 봉사</span></p>
+  <div class="cv-list">
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name">Peer Review Assistant, NeurIPS 2026 MLxOR Workshop</span>
+        <span class="cv-when"><span data-l="en" lang="en">2026</span><span data-l="ko" lang="ko">2026년</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        Reviewed one paper under faculty supervision.
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        지도교수의 감독 아래 논문 한 편을 리뷰했습니다.
+      </p>
+    </div>
+  </div>
+  <p class="cv-lead"><span data-l="en" lang="en">Student organizations</span><span data-l="ko" lang="ko">학생 단체</span></p>
+  <div class="cv-list">
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name"><span data-l="en" lang="en">CUAI, Chung-Ang University AI Society · Member</span><span data-l="ko" lang="ko">CUAI, 중앙대학교 AI 학회 · 회원</span></span>
+        <span class="cv-when"><span data-l="en" lang="en">Sep. 2026 – Present</span><span data-l="ko" lang="ko">2026년 9월 – 현재</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        Data Analysis Track; selected as one of about 40 members.
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        데이터 분석 트랙. 약 40명의 회원 중 한 명으로 선발되었습니다.
+      </p>
+    </div>
+
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name"><span data-l="en" lang="en">CAIAS, Statistical Learning Theory Study Group · Leader</span><span data-l="ko" lang="ko">CAIAS, 통계적 학습 이론 스터디 · 리더</span></span>
+        <span class="cv-when"><span data-l="en" lang="en">Jan. 2026 – Aug. 2026</span><span data-l="ko" lang="ko">2026년 1월 – 8월</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        Led a department-certified study group on <em>Understanding Machine Learning</em> (Shalev-Shwartz and Ben-David, 2014), extended to optimization, geometry, representation and generalization.
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        <em>Understanding Machine Learning</em> (Shalev-Shwartz and Ben-David, 2014)을 바탕으로 한 학과 공인 스터디를 이끌고, 최적화·기하·표현·일반화 관점으로 확장했습니다.
+      </p>
+    </div>
+
+    <div class="cv-item">
+      <div class="cv-top">
+        <span class="cv-name"><span data-l="en" lang="en">CAS, Convex Optimization Study Group · Founder &amp; Vice President</span><span data-l="ko" lang="ko">CAS, 볼록최적화 스터디 · 창립자 겸 부회장</span></span>
+        <span class="cv-when"><span data-l="en" lang="en">Mar. 2025 – Dec. 2025</span><span data-l="ko" lang="ko">2025년 3월 – 12월</span></span>
+      </div>
+      <p class="cv-body" data-l="en" lang="en">
+        Founded and co-led a department-certified study group on Boyd and Vandenberghe's <em>Convex Optimization</em>.
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        Boyd와 Vandenberghe의 <em>Convex Optimization</em>을 다루는 학과 공인 스터디를 창립하고 함께 이끌었습니다.
+      </p>
+    </div>
+  </div>
+
 </section>
 
 <section class="section" id="awards">
   <h2 class="section-title">
-    <span class="num">04</span>
-    <span><span data-l="en" lang="en">Grants and awards</span><span data-l="ko" lang="ko">장학 및 수상</span></span>
+    <span class="num">07</span>
+    <span><span data-l="en" lang="en">Awards</span><span data-l="ko" lang="ko">장학 및 수상</span></span>
     <span class="line"></span>
   </h2>
-
   <div class="cv-list">
     <div class="cv-item">
       <div class="cv-top">
@@ -189,23 +364,24 @@ permalink: /
           <span data-l="ko" lang="ko">
           <a href="https://photo.cau.ac.kr/cms/FR_CON/BoardView.do?SITE_NO=6&amp;MENU_ID=20&amp;CONTENTS_NO=1&amp;P_TAB_NO=1&amp;BOARD_SEQ=2&amp;BBS_SEQ=3477">NKL Law 김재연 장학금</a>
           <span class="cv-amount">(₩2,000,000)</span>
+          </span>
         </span>
-        </span>
-        <span class="cv-when"><span data-l="en" lang="en">2026</span><span data-l="ko" lang="ko">2026년</span></span>
+        <span class="cv-when"><span data-l="en" lang="en">Apr. 2026</span><span data-l="ko" lang="ko">2026년 4월</span></span>
       </div>
-      <p class="cv-body" data-l="en" lang="en"><em>Funded by Chung-Ang University</em></p>
-      <p class="cv-body" data-l="ko" lang="ko"><em>중앙대학교 지원</em></p>
+      <p class="cv-body" data-l="en" lang="en"><em>Chung-Ang University — one of five engineering undergraduates selected for academic excellence</em></p>
+      <p class="cv-body" data-l="ko" lang="ko"><em>중앙대학교 — 학업 우수로 선발된 공과대학 학부생 5명 중 한 명</em></p>
     </div>
   </div>
 </section>
 
-<section class="section" id="software">
+<section class="section" id="skills">
   <h2 class="section-title">
-    <span class="num">05</span>
-    <span><span data-l="en" lang="en">Software</span><span data-l="ko" lang="ko">소프트웨어</span></span>
+    <span class="num">08</span>
+    <span><span data-l="en" lang="en">Skills</span><span data-l="ko" lang="ko">기술 및 언어</span></span>
     <span class="line"></span>
   </h2>
-
-  <p class="cv-plain" data-l="en" lang="en"><strong>Expert:</strong> Linux, Python, C, Java</p>
-  <p class="cv-plain" data-l="ko" lang="ko"><strong>전문:</strong> Linux, Python, C, Java</p>
+  <p class="cv-plain" data-l="en" lang="en"><strong>Languages:</strong> Korean (native), English</p>
+  <p class="cv-plain" data-l="ko" lang="ko"><strong>언어:</strong> 한국어 (모국어), 영어</p>
+  <p class="cv-plain" data-l="en" lang="en"><strong>Programming:</strong> C, Java, Python, LaTeX, Linux</p>
+  <p class="cv-plain" data-l="ko" lang="ko"><strong>프로그래밍:</strong> C, Java, Python, LaTeX, Linux</p>
 </section>
