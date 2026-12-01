@@ -127,14 +127,32 @@ permalink: /
         <span class="cv-when"><span data-l="en" lang="en">Sep. 2025 – Present</span><span data-l="ko" lang="ko">2025년 9월 – 현재</span></span>
       </div>
       <p class="cv-body" data-l="en" lang="en">
-        <strong>Advisor:</strong> Dr. Wonyoung Kim<br>
-        <strong>Best Arm Identification in Linear Bandits with Partially Observable Features.</strong> Formulated best arm identification in linear bandits where only a subset of features is observed and the unobserved ones can shift the rewards. Developed Orthogonal Augmentation (OA), which splits the rewards into the column space of the observed feature matrix and its orthogonal complement, and proposed the CoLF algorithm, which samples by a mixed G-optimal design, augments features through OA, and imputes missing rewards with a doubly robust estimator.<br>
-        <strong>Neural Linear Bandits</strong> (ongoing).
+        <strong>Advisor:</strong> Dr. Wonyoung Kim
       </p>
       <p class="cv-body" data-l="ko" lang="ko">
-        <strong>지도교수:</strong> 김원영 교수<br>
-        <strong>부분 관측 특징을 가진 선형 밴딧에서의 최적 팔 식별.</strong> 특징의 일부만 관측되고 관측되지 않은 특징이 보상을 바꿀 수 있는 선형 밴딧의 최적 팔 식별 문제를 정식화했습니다. 보상을 관측 특징 행렬의 열공간 성분과 그 직교 여공간 성분으로 나누는 Orthogonal Augmentation(OA)을 개발하고, 혼합 G-최적 설계로 표본을 배분하고 OA로 특징을 보강하며 이중 강건(DR) 추정량으로 누락된 보상을 대체하는 CoLF 알고리즘을 제안했습니다.<br>
-        <strong>Neural Linear Bandits</strong> (진행 중).
+        <strong>지도교수:</strong> 김원영 교수
+      </p>
+      <p class="cv-body" data-l="en" lang="en">
+        <strong>Best Arm Identification in Linear Bandits with Partially Observable Features</strong>
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        <strong>부분 관측 특징을 가진 선형 밴딧에서의 최적 팔 식별</strong>
+      </p>
+      <ul class="cv-bullets" data-l="en" lang="en">
+        <li>Formulated best arm identification in linear bandits where only a subset of features is observable, while the unobserved features can shift the corresponding rewards.</li>
+        <li>Developed Orthogonal Augmentation (OA), which decomposes the rewards into a component in the column space of the observable feature matrix and a component in its orthogonal complement.</li>
+        <li>Proposed the CoLF algorithm, which allocates samples via a mixed G-optimal design, augments features through OA, and imputes missing rewards under bandit feedback using a doubly robust (DR) estimator.</li>
+      </ul>
+      <ul class="cv-bullets" data-l="ko" lang="ko">
+        <li>특징의 일부만 관측되고, 관측되지 않은 특징이 보상을 바꿀 수 있는 선형 밴딧에서 최적 팔 식별 문제를 정식화했습니다.</li>
+        <li>보상을 관측 특징 행렬의 열공간 성분과 그 직교 여공간 성분으로 분해하는 Orthogonal Augmentation(OA)을 개발했습니다.</li>
+        <li>혼합 G-최적 설계로 표본을 배분하고, OA로 특징을 보강하며, 밴딧 피드백 아래 누락된 보상을 이중 강건(DR) 추정량으로 대체하는 CoLF 알고리즘을 제안했습니다.</li>
+      </ul>
+      <p class="cv-body" data-l="en" lang="en">
+        <strong>Neural Linear Bandits</strong> (ongoing)
+      </p>
+      <p class="cv-body" data-l="ko" lang="ko">
+        <strong>Neural Linear Bandits</strong> (진행 중)
       </p>
     </div>
   </div>
@@ -182,13 +200,23 @@ permalink: /
         <span class="cv-when"><span data-l="en" lang="en">Sep. 2026 – Present</span><span data-l="ko" lang="ko">2026년 9월 – 현재</span></span>
       </div>
       <p class="cv-body" data-l="en" lang="en">
-        <em>CUAI (Chung-Ang University AI Society), Data Analysis Track · Team project</em><br>
-        Studied why CLIP zero-shot accuracy varies by more than 10 percentage points across prompt templates, by projecting the template-by-class accuracy matrix onto PCA-based text-embedding features. 48–65% of the noise-corrected variation remains unexplained, so prompt quality must be assessed by sampling rather than predicted from embeddings. Preparing the paper for the CUAI Winter Conference.
+        <em>CUAI (Chung-Ang University AI Society), Data Analysis Track · Team project</em>
       </p>
       <p class="cv-body" data-l="ko" lang="ko">
-        <em>CUAI (중앙대학교 AI 학회), 데이터 분석 트랙 · 팀 프로젝트</em><br>
-        프롬프트 템플릿에 따라 CLIP 제로샷 정확도가 10%p 넘게 달라지는 이유를, 템플릿×클래스 정확도 행렬을 PCA 기반 텍스트 임베딩 특징에 사영해 분석했습니다. 잡음을 보정한 변동의 48–65%가 설명되지 않아, 프롬프트 품질은 임베딩으로 예측하기보다 샘플링으로 평가해야 함을 보였습니다. CUAI 겨울 학술대회 투고를 준비하고 있습니다.
+        <em>CUAI (중앙대학교 AI 학회), 데이터 분석 트랙 · 팀 프로젝트</em>
       </p>
+      <ul class="cv-bullets" data-l="en" lang="en">
+        <li>Investigated why CLIP zero-shot accuracy varies by more than 10 percentage points across prompt templates, using 80 templates, 1,000 ImageNet classes, and three CLIP encoders (ViT-B/32, ViT-L/14, RN50).</li>
+        <li>Decomposed the template-by-class accuracy matrix into its orthogonal projection onto the span of PCA-based text-embedding features and a residual, with split-half noise correction and held-out validation.</li>
+        <li>Found that 48–65% of the noise-corrected variation remains unexplained, spread across all 71 residual directions, so prompt quality must be assessed by sampling rather than predicted from embeddings.</li>
+        <li>Preparing the paper for submission to the CUAI Winter Conference.</li>
+      </ul>
+      <ul class="cv-bullets" data-l="ko" lang="ko">
+        <li>프롬프트 템플릿에 따라 CLIP 제로샷 정확도가 10%p 넘게 달라지는 이유를, 템플릿 80개, ImageNet 클래스 1,000개, CLIP 인코더 세 종류(ViT-B/32, ViT-L/14, RN50)로 분석했습니다.</li>
+        <li>템플릿×클래스 정확도 행렬을 PCA 기반 텍스트 임베딩 특징의 생성 공간으로의 직교 사영과 잔차로 분해하고, split-half 잡음 보정과 held-out 검증을 적용했습니다.</li>
+        <li>잡음을 보정한 변동의 48–65%가 71개 잔차 방향 전체에 퍼진 채 설명되지 않아, 프롬프트 품질은 임베딩으로 예측하기보다 샘플링으로 평가해야 함을 보였습니다.</li>
+        <li>CUAI 겨울 학술대회 투고를 위한 논문을 준비하고 있습니다.</li>
+      </ul>
     </div>
   </div>
 

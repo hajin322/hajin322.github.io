@@ -313,6 +313,16 @@ html[lang="ko"] [data-l="en"] { display: none; }
   color: var(--text-secondary);
   line-height: 1.7;
 }
+.cv-bullets {
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.cv-bullets li { margin: 0.15rem 0; }
+.cv-bullets li::marker { color: var(--text-muted); }
+.cv-bullets[data-l="ko"] { line-height: 1.8; }
 
 .cv-note {
   font-size: 0.8rem;
